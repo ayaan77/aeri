@@ -6612,7 +6612,7 @@ fn gone(e: &anyhow::Error) -> bool {
 /// resolve. Not a server that answered with an error, nor one that's slow, nor a proxy
 /// that answered and wouldn't pass the request on (it wants a sign-in, say): reqwest
 /// counts that as connecting too, and its own error says more.
-fn unreachable(e: &anyhow::Error) -> bool {
+pub(crate) fn unreachable(e: &anyhow::Error) -> bool {
     // A shared yt-dlp failure hides its top error from the chain: it's looked at whole.
     if let Some(shared) = e.chain().find_map(|c| c.downcast_ref::<RunFailed>()) {
         return unreachable(&shared.0);

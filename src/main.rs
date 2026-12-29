@@ -66,6 +66,7 @@ mod notify;
 mod occluded;
 mod open;
 mod opus;
+mod own_home;
 mod playlist_export;
 mod preset;
 mod recognize;
